@@ -5,7 +5,7 @@
 Proyek mandiri mata kuliah **Pengolahan Citra Digital** menggunakan HTML, CSS, dan JavaScript murni (100% client-side, tanpa backend).
 
 - **NPM:** `2517051017`
-- **Digit Terakhir (`NPM[9]`):** `7`
+- **Digit Terakhir (`NPM`):** `7`
 - **Fitur Pilihan (NPM 7):** Perbaikan Citra — Perbandingan **Gamma Correction** vs **Histogram Equalization**
 
 ## Fitur yang Diimplementasikan
