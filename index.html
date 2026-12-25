@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCD Lab — NPM 2517051017</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>PCD Lab — NPM 2517051017</h1>
+      <p>Digit 7: Perbaikan Citra (Gamma Correction vs Histogram Equalization) + Bonus Pemampatan</p>
+    </div>
+    <div class="toolbar">
+      <input type="file" id="fileInput" accept="image/*" />
+      <button id="btnReset">Reset</button>
+      <button id="btnDownload">Unduh Hasil</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel-list">
+      <section class="card">
+        <h2>1. Konversi Warna</h2>
+        <div class="grid-2">
+          <button data-op="gray">Grayscale</button>
+          <button data-op="binary">Biner</button>
+          <button data-op="hsv">HSV</button>
+          <button data-op="ycbcr">YCbCr</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Operasi Piksel</h2>
+        <label>Citra ke-2 (Aritmetika/Logika)
+          <input type="file" id="fileInput2" accept="image/*" />
+        </label>
+        <label>Bobot / k: <span id="kVal">40</span>
+          <input type="range" id="kSlider" min="0" max="100" value="40" />
+        </label>
+        <div class="grid-2">
+          <button data-op="add">Tambah</button>
+          <button data-op="sub">Kurang</button>
+          <button data-op="mul">Kali</button>
+          <button data-op="div">Bagi</button>
+          <button data-op="and">AND</button>
+          <button data-op="or">OR</button>
+          <button data-op="xor">XOR</button>
+          <button data-op="not">NOT</button>
+        </div>
+        <label>Brightness: <span id="brightVal">0</span>
+          <input type="range" id="brightSlider" min="-150" max="150" value="0" />
+        </label>
+        <label>Contrast: <span id="contrastVal">1.0</span>
+          <input type="range" id="contrastSlider" min="0.2" max="3.0" step="0.1" value="1.0" />
+        </label>
+        <label>Threshold / Block: <span id="threshVal">128</span> / <span id="blockVal">7</span>
+          <input type="range" id="threshSlider" min="0" max="255" value="128" />
+          <input type="range" id="blockSlider" min="3" max="15" step="2" value="7" />
+        </label>
+        <div class="grid-2">
+          <button data-op="intensity">Brightness/Contrast</button>
+          <button data-op="negative">Negative</button>
+          <button data-op="globalThresh">Global Thresh</button>
+          <button data-op="adaptiveThresh">Adaptive Thresh</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. Histogram Citra</h2>
+        <label>Referensi Matching (opsional)
+          <input type="file" id="refInput" accept="image/*" />
+        </label>
+        <div class="grid-2">
+          <button data-op="histGray">Hist Grayscale</button>
+          <button data-op="histRGB">Hist RGB</button>
+          <button data-op="histNorm">Hist Normalisasi</button>
+          <button data-op="stretch">Stretching</button>
+          <button data-op="matching">Matching</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Transformasi Geometri</h2>
+        <label>Translasi dx / dy
+          <div class="row-2">
+            <input type="number" id="dxInput" value="30" />
+            <input type="number" id="dyInput" value="20" />
+          </div>
+        </label>
+        <label>Rotasi (°): <span id="rotVal">15</span>
+          <input type="range" id="rotSlider" min="-180" max="180" value="15" />
+        </label>
+        <label>Scaling: <span id="scaleVal">1.0</span>x
+          <input type="range" id="scaleSlider" min="0.5" max="2.0" step="0.1" value="1.0" />
+        </label>
+        <div class="grid-2">
+          <button data-op="translate">Translasi</button>
+          <button data-op="rotate">Rotasi</button>
+          <button data-op="scale">Scaling</button>
+          <button data-op="flipH">Flip H</button>
+          <button data-op="flipV">Flip V</button>
+        </div>
+      </section>
+
+      <section class="card accent">
+        <h2>5. Pilihan (NPM 7): Perbaikan Citra</h2>
+        <label>Gamma (γ): <span id="gammaVal">0.6</span>
+          <input type="range" id="gammaSlider" min="0.2" max="2.5" step="0.1" value="0.6" />
+        </label>
+        <div class="grid-2">
+          <button data-op="gamma">Gamma Correction</button>
+          <button data-op="histEq">Histogram Eq</button>
+          <button data-op="compare7" class="span-2">Bandingkan Keduanya</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>6. Bonus: Pemampatan Citra</h2>
+        <label>Kualitas Lossy (1–100): <span id="qualVal">40</span>
+          <input type="range" id="qualSlider" min="1" max="100" value="40" />
+        </label>
+        <div class="grid-2">
+          <button data-op="rle">Lossless RLE</button>
+          <button data-op="huffman">Lossless Huffman</button>
+          <button data-op="dct8">Lossy DCT 8×8</button>
+          <button data-op="jpegSim">Simulasi JPEG</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="viewer">
+      <div class="card">
+        <h3>Citra Asli</h3>
+        <canvas id="srcCanvas" width="480" height="360"></canvas>
+      </div>
+      <div class="card">
+        <h3>Citra Hasil</h3>
+        <canvas id="dstCanvas" width="480" height="360"></canvas>
+      </div>
+      <div class="card span-2">
+        <h3>Histogram & Analisis</h3>
+        <canvas id="histCanvas" width="980" height="220"></canvas>
+        <p id="metrics" class="metrics">Siap digunakan.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
